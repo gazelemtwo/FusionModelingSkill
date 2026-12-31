@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Modeling"
+  short_description: "Design editable Fusion parts and review manufacturability"
+  default_prompt: "Use $fusion-modeling to review my enclosure for manufacturing and service access."
