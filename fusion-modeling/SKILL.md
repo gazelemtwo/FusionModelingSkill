@@ -1,16 +1,16 @@
 ---
 name: fusion-modeling
-description: Plan, review or revise Autodesk Fusion 360 products with Codex. Use for offline CAD planning, industrial design, ergonomics, DFM, mold pull analysis, unit cost, shipping and native parametric modeling.
+description: Inspect, plan or revise Autodesk Fusion 360 products with Codex. Use for live design review, pre-modeling checks, industrial design, ergonomics, DFM, mold pull analysis, unit cost, shipping and native parametric modeling.
 ---
 
-# Fusion modeling 2.0
+# Fusion modeling 2.0.1
 
-Start offline. For small tasks keep the plan proportional. Review and planning requests leave CAD untouched.
+Inspect early and plan before creating or changing geometry. Review and planning requests allow read-only Fusion inspection unless the user requests offline work. Keep effort proportional to the change.
 
-1. Read only the brief, relevant DESIGN.md decisions, open REVIEW.json issues and matching exports. Identify revision, objectives, protected interfaces, unknowns and user tasks. Label measured, specified and estimated inputs. Never treat an older export as live evidence.
-2. Plan from function to form. Place hardware, motion, assembly paths and hand access in a master layout. Compare viable shapes and manufacturing splits before detailing. Use [product decisions](references/product.md) for ergonomics, industrial design, cost or shipping. Use [process review](references/dfm.md) for DFM and [offline tools](references/offline.md) for local geometry and option comparisons.
-3. For an existing design isolate causes first. Record a compact change plan with the chosen architecture, rejected tradeoff, ordered feature edits, dependencies, protected dimensions and measurable acceptance tests. Leave unknowns open. Ask only for decisions that change the next step.
-4. Stop here for plan-only requests. Otherwise use Fusion only when a specific missing observation or authorized CAD edit requires it. Prefer one filtered query to full inventories. Verify active identity and revision. Preserve a baseline. Implement a coherent group of edits using named drivers, stable datums, constrained sketches and native features.
+1. **Understand the baseline.** Read the brief and relevant DESIGN.md decisions and REVIEW.json issues. For an existing design, inspect the live model when available. Confirm document and revision, look at the assembly in context, then focus on affected parts, mates, parameters and feature dependencies. Use targeted views, sections and measurements as useful. Batch related reads and retain concise findings. If offline, identify the export revision and flag uncertain differences. For new products start with requirements, stock hardware and envelopes.
+2. **Check feasibility before modeling.** Identify the root cause. Compare alternatives using sketches on paper, layout dimensions or calculations. Run all applicable checks possible on existing evidence, including pull direction, draft, wall sections, tooling access, tolerance stacks, motion, assembly, servicing and user tasks. Consider cost and packaging when affected. Use [process review](references/dfm.md), [product decisions](references/product.md) and [offline tools](references/offline.md) selectively. Separate baseline measurements from predicted results.
+3. **Plan the change.** Resolve conflicts before committing to a shape or part split. State the selected approach, key tradeoff, protected interfaces, ordered edits and acceptance criteria. Identify which checks require new geometry or physical tests. Ask only about unresolved decisions that materially affect the work. For review or planning alone, deliver findings and stop.
+4. **Implement authorized edits.** Reconfirm the target and revisit affected assumptions if it changed. Preserve a recoverable baseline. Apply a coherent set of edits using named drivers, stable datums, constrained sketches and native features. Avoid speculative builds. No extra approval checkpoint is implied.
 5. Follow [review loop](references/review.md) for changed parts and mates. Reuse local reports when file hash and settings match. Return exceptions, comparisons and next decision. Keep meshes, logs and screenshots outside context unless needed. Use [sources](references/sources.md) selectively.
 
 ## Live tools

@@ -1,8 +1,14 @@
 # FusionModelingSkill
 
-Version 2.0 plans before opening Autodesk Fusion. Start with real interfaces, design the overall form, decide how to divide it for manufacturing, then detail and verify each part. Python 3.10+ standard library only.
+Version 2.0.1 uses read-only Fusion inspection early in planning. Check the current design, compare fixes and define acceptance tests before creating or changing geometry. After authorized edits, verify the actual result and its interfaces. Python 3.10+ standard library only.
 
-## Start offline
+## Review the current design
+
+> Use $fusion-modeling to inspect my active assembly. Look at the housing and its mating parts, check manufacturing and service access, and propose an ordered fix with measurable tests. Leave the CAD unchanged.
+
+For an implementation request the same checks precede modeling. The skill can proceed with authorized work once the design questions are resolved.
+
+## Optional offline review
 
 > Use $fusion-modeling to review an existing design from my local exports. Compare two manufacturing splits, user tasks, assembly cost and shipping. Prepare an edit plan and acceptance checks. Leave Fusion closed.
 
