@@ -1,0 +1,10 @@
+# Product decisions before CAD
+
+Use only applicable questions. Compare options on the same constraints and production quantity. Keep a short decision table with evidence, unresolved assumptions and the test that could reverse the recommendation.
+
+- **Form.** Establish primary view, visual hierarchy, proportions and stance with two silhouettes or section dimensions. Align seams and surface transitions with function and pull directions. Account for texture, reflections, parting lines, cosmetic faces and finish protection.
+- **People.** Walk through unpack, setup, normal use, fault recovery, cleaning, servicing and repacking. Identify intended users, hand occupancy, dexterity, visibility, grip path, force, reach and likely mistakes. Include tool sweeps and control feedback. Record task-specific measurements and user trials. Never infer accessibility or safety solely from CAD.
+- **Production cost.** Challenge redundant parts, slides and fastener types. Compare tooling amortization, yield-adjusted parts, handling, assembly, inspection, packaging, transport and returns. Include the volume where a cost advantage reverses. Keep estimates separate from quotes. Do not silently price unknowns at zero.
+- **Logistics.** Compare assembled versus knockdown with the same functional protection. Derive the packed envelope from parts, separators, blocking, carton thickness and tolerances. Protect protrusions and cosmetic finishes, isolate heavy parts and immobilize mechanisms. Include accessories, hardware retention, center of mass, customer assembly errors and repacking. Compare external cube, gross mass, dimensional weight, pallet utilization and carrier thresholds. Verify current route terms before quoting. Screen crush, drops, abrasion, moisture and vibration with a packaging supplier.
+
+Keep a project-local profile only when useful. Example keys are process, material, quantity, pull_axis, protected_interfaces, user_tasks, must_ship_assembled, max_carton_mm and fulfillment_route. See [offline inputs](offline.md) for computed fields. Record open decisions as unknown.

@@ -1,29 +1,24 @@
 ---
 name: fusion-modeling
-description: Design, edit or review Autodesk Fusion 360 mechanical parts and assemblies in Codex. Use for native parametric CAD, product layout, manufacturing splits, DFM, assembly and usability reviews, and iterative geometry verification.
+description: Plan, review or revise Autodesk Fusion 360 products with Codex. Use for offline CAD planning, industrial design, ergonomics, DFM, mold pull analysis, unit cost, shipping and native parametric modeling.
 ---
 
-# Fusion modeling
+# Fusion modeling 2.0
 
-Keep the brief and evidence in the user's project. Load only the affected part, its interfaces and open issues. Review requests are read-only in Fusion. For revisions preserve a recoverable baseline and work on a new version.
+Start offline. For small tasks keep the plan proportional. Review and planning requests leave CAD untouched.
 
-## Design sequence
+1. Read only the brief, relevant DESIGN.md decisions, open REVIEW.json issues and matching exports. Identify revision, objectives, protected interfaces, unknowns and user tasks. Label measured, specified and estimated inputs. Never treat an older export as live evidence.
+2. Plan from function to form. Place hardware, motion, assembly paths and hand access in a master layout. Compare viable shapes and manufacturing splits before detailing. Use [product decisions](references/product.md) for ergonomics, industrial design, cost or shipping. Use [process review](references/dfm.md) for DFM and [offline tools](references/offline.md) for local geometry and option comparisons.
+3. For an existing design isolate causes first. Record a compact change plan with the chosen architecture, rejected tradeoff, ordered feature edits, dependencies, protected dimensions and measurable acceptance tests. Leave unknowns open. Ask only for decisions that change the next step.
+4. Stop here for plan-only requests. Otherwise use Fusion only when a specific missing observation or authorized CAD edit requires it. Prefer one filtered query to full inventories. Verify active identity and revision. Preserve a baseline. Implement a coherent group of edits using named drivers, stable datums, constrained sketches and native features.
+5. Follow [review loop](references/review.md) for changed parts and mates. Reuse local reports when file hash and settings match. Return exceptions, comparisons and next decision. Keep meshes, logs and screenshots outside context unless needed. Use [sources](references/sources.md) selectively.
 
-1. Establish function, stock hardware, loads, datums, movement, user tasks and protected dimensions from available evidence. Distinguish measured, specified and assumed values. Ask for consequential missing decisions only.
-2. Lay out envelopes and master sections. Explore overall shape around these constraints. Check reach, access, grip and service paths before details.
-3. Split the form by manufacturing process, pull or tool direction, assembly sequence and replacement needs. Compare alternatives when tooling cost or performance depends on the split. Read [DFM](references/dfm.md) for manufacturing decisions.
-4. Detail one component at a time using named drivers with units, stable datums, constrained sketches and native features. Reuse approved interfaces. Identify fixed geometry and placeholders. Add attachment, draft and finishing features in a rebuildable order.
-5. Run [the review loop](references/review.md) on changed parts and their mates. Distinguish actual tests from proposed improvements. Report unresolved risks and the next discriminating test.
+## Live tools
 
-## Fusion access
-
-Prefer connected Fusion tools. Otherwise run Python 3.10+ with the absolute path to scripts/fusion.py in this skill. The local desktop MCP endpoint is 127.0.0.1 port 27182.
+Prefer connected Fusion tools. Local fallback uses Python 3.10+ and the absolute path to scripts/fusion.py with desktop MCP at 127.0.0.1 port 27182.
 
     python scripts/fusion.py document
-    python scripts/fusion.py scan --limit 10
     python scripts/fusion.py scan --part "base" --pull Z
     python scripts/fusion.py tools fusion_mcp_execute
 
-Use the live schema for custom operations via "call TOOL ARGUMENTS.json". Review project-local arguments before passing --allow-edit for custom execution. Use object.readOnly for inspection. Guard mutations against a changed document. Inspect state after errors before retrying. Without Fusion, identify live checks as pending.
-
-Use [selective sources](references/sources.md) only when outside evidence is needed. Keep CAD and reports local unless the user requests sharing.
+Review arguments against the live schema for call TOOL ARGUMENTS.json. Use --allow-edit only for authorized custom execution and object.readOnly for inspection. Guard edits against changed documents. Inspect state after errors before retrying. Keep project data local unless sharing is requested.

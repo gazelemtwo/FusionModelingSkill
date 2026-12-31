@@ -1,6 +1,17 @@
 # FusionModelingSkill
 
-A lightweight Codex skill for Autodesk Fusion. Start with real interfaces, design the overall form, decide how to divide it for manufacturing, then detail and verify each part. v0.1 uses Python 3.10+ standard library only.
+Version 2.0 plans before opening Autodesk Fusion. Start with real interfaces, design the overall form, decide how to divide it for manufacturing, then detail and verify each part. Python 3.10+ standard library only.
+
+## Start offline
+
+> Use $fusion-modeling to review an existing design from my local exports. Compare two manufacturing splits, user tasks, assembly cost and shipping. Prepare an edit plan and acceptance checks. Leave Fusion closed.
+
+From the checkout, try a single closed binary STL in millimetres.
+
+    python fusion-modeling/scripts/mold.py part.stl --out review/first
+    python -m unittest discover -s tests
+
+The [offline guide](fusion-modeling/references/offline.md) explains projected SVG maps, X/Y/Z obstruction screening, draft magnitude, sampled wall spans, issue history and the carton and cost calculator. See [product planning](fusion-modeling/references/product.md) for design tradeoffs. Reports are evidence for review, not tooling approval.
 
 ## Install or update
 
@@ -20,6 +31,6 @@ The fixed probes use the local script tool in read-only mode. Only run reviewed 
 
 > Use $fusion-modeling to resolve the first open issue on a copy and retest its mates. Show the evidence before closing the issue.
 
-The [geometry screen](fusion-modeling/references/dfm.md) finds planar draft candidates and angled concave cylinders. It cannot prove mold release, detect every undercut or inspect meshes. Review results against the actual tooling plan. Keep project records outside this checkout. Online searches are optional and send search terms to the selected service.
+The live [BRep screen](fusion-modeling/references/dfm.md) finds planar draft candidates and angled concave cylinders. It cannot prove mold release, detect every undercut or inspect meshes. Review results against the actual tooling plan. Keep project records outside this checkout. Online searches are optional and send search terms to the selected service.
 
 MIT. Adapted from [mattward5500/fusion-modeling-agent](https://github.com/mattward5500/fusion-modeling-agent). See [upstream notice](fusion-modeling/LICENSE).
