@@ -1,6 +1,15 @@
 # FusionModelingSkill
 
-Version 2.0.1 uses read-only Fusion inspection early in planning. Check the current design, compare fixes and define acceptance tests before creating or changing geometry. After authorized edits, verify the actual result and its interfaces. Python 3.10+ standard library only.
+Version 2.1 prioritizes editable solid features, stable datums, dependency-aware cleanup and in-place Fusion versions. Plan with read-only inspection before modeling. Python 3.10+ standard library only. Live audit and capability probes require a TypeScript-capable Fusion desktop MCP server.
+
+## Review a model for hand editing
+
+> Use $fusion-modeling to audit this assembly. Find difficult-to-edit parts, unused construction and superseded geometry. Explain which dependencies need checking. Leave the design unchanged.
+
+    python fusion-modeling/scripts/fusion.py audit --limit 5
+    python fusion-modeling/scripts/fusion.py capabilities
+
+The audit samples component definitions and reports sketch constraint status, empty sketch candidates, base features, meshes, planes and unhealthy features. Plane matching uses sketch reference names only. A plane may still support other operations. Never bulk-delete from this output. The [editing workflow](fusion-modeling/references/craft.md) guides Codex through cleanup in authorized revisions. The [motion guide](fusion-modeling/references/motion.md) covers joint validation, animation and simulation. Capability flags report symbols only.
 
 ## Review the current design
 

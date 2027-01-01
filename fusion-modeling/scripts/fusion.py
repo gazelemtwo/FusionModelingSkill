@@ -7,7 +7,7 @@ class LocalOnly(urllib.request.HTTPRedirectHandler):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('action',choices=['tools','document','call','scan'])
+    p.add_argument('action',choices=['tools','document','call','scan','audit','capabilities'])
     p.add_argument('--part',default='')
     p.add_argument('--pull',choices=list('XYZ'),default='Z')
     p.add_argument('--limit',type=int,default=12,choices=range(1,101),metavar='1..100')
@@ -40,20 +40,29 @@ def main():
     if a.action=='tools':
         print(json.dumps(tools[a.tool] if a.tool else list(tools),indent=2))
         return
-    if a.action=='scan':
+    if a.action=='scan' and 'typescript' not in json.dumps(tools['fusion_mcp_execute']).lower():
         script = f"FILTER={a.part!r}\nPULL={a.pull!r}\nLIMIT={a.limit}\n"
         script += Path(__file__).with_name('scan.py').read_text(encoding='utf8')
         name,args='fusion_mcp_execute',dict(featureType='script',object=dict(script=script,readOnly=True))
-    elif a.action=='document':
-        script="""import adsk.core, adsk.fusion
-def run(context):
-    app=adsk.core.Application.get()
-    design=adsk.fusion.Design.cast(app.activeProduct)
-    print(app.version,app.activeDocument.name)
-    if design:
-        print(design.rootComponent.name,design.rootComponent.occurrences.count,'top-level occurrences',design.userParameters.count,'user parameters')
+    elif a.action in ('audit','document','capabilities','scan'):
+        script="""import { adsk } from '@adsk/fusion';
+const app=adsk.core.Application.get();
+const d=app.activeProduct as adsk.fusion.Design;
+const info:any={build:app.version,document:app.activeDocument.name};
+if(d){info.topLevel=d.rootComponent.occurrences.count;info.parameters=d.userParameters.count;}
 """
-        name,args='fusion_mcp_execute',dict(featureType='script',object=dict(script=script,readOnly=True))
+        if a.action=='capabilities':
+            script+="""const api:any=adsk;
+for(const k of ['AnimationManager','Storyboard','RevoluteJointMotion','SliderJointMotion','MotionStudy'])
+  info[k]=typeof api.fusion[k] !== 'undefined';
+info.study=!!api.sim?.Study;
+"""
+        script+='adsk.result=JSON.stringify(info);'
+        if a.action in ('audit','scan'):
+            script=Path(__file__).with_name(a.action+'.ts').read_text(encoding='utf8')
+            script=script.replace('PULL_VALUE',json.dumps(a.pull))
+            script=script.replace('LIMIT_VALUE',str(a.limit)).replace('FILTER_VALUE',json.dumps(a.part))
+        name,args='fusion_mcp_execute',dict(featureType='script',object=dict(language='typescript',script=script,readOnly=True))
     else:
         if not a.file or not a.tool:p.error('call requires tool and JSON arguments file')
         name,args=a.tool,json.loads(a.file.read_text(encoding='utf-8-sig'))
@@ -61,12 +70,14 @@ def run(context):
     if a.action=='call' and not a.allow_edit and (name!='fusion_mcp_read' or args.get('queryType')=='document'):
         p.error('Execution or update requires --allow-edit')
     result=rpc('tools/call',dict(name=name,arguments=args),3)
-    if a.action=='scan' and not result.get('isError'):
+    if a.action in ('audit','scan','document','capabilities') and not result.get('isError'):
         payload=json.loads(result['content'][0]['text'])
         if not payload.get('success'):sys.exit(str(payload))
-        report=json.loads(payload['message'])
+        if not payload.get('result') and not payload.get('message'):
+            sys.exit('Empty Fusion response. Check the active design and try the TypeScript audit.')
+        report=payload.get('result') or json.loads(payload['message'])
         print(json.dumps(report,separators=(',',':')))
-        if not report['matches']:sys.exit(2)
+        if report.get('matches')==0:sys.exit(2)
         return
     print(json.dumps(result,indent=2))
     if result.get('isError'):sys.exit(1)
